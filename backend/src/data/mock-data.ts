@@ -1,7 +1,7 @@
 export const components = [
   // 30 Premium Buttons
   { id: 'btn-8', name: 'Premium Glow', category: 'Buttons', price: 35, tags: ['React', 'Tailwind'], style: 'premium-glow', isPremium: true },
-  { id: 'btn-1', name: 'Liquid Hover', category: 'Buttons', price: 35, tags: ['React', 'Framer Motion'], style: 'liquid', isPremium: true },
+  { id: 'btn-1', name: 'Digital Hover', category: 'Buttons', price: 35, tags: ['React', 'Framer Motion'], style: 'digital-hover', isPremium: true },
   { id: 'btn-2', name: 'Magnetic Cursor', category: 'Buttons', price: 35, tags: ['React', 'Framer Motion'], style: 'magnetic', isPremium: true },
   { id: 'btn-3', name: 'Glow Pulse', category: 'Buttons', price: 35, tags: ['React', 'Tailwind'], style: 'glow', isPremium: true },
   { id: 'btn-4', name: 'Aurora Sweep', category: 'Buttons', price: 35, tags: ['React', 'CSS'], style: 'aurora', isPremium: true },

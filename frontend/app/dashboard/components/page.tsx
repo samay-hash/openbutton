@@ -9,6 +9,7 @@ import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import { useRouter } from "next/navigation"
 import { AnimatedPremiumButton } from "@/components/landing/animated-premium-button"
+import DigitalHoverButton from "@/components/buttons/digital-hover-button"
 import { toast } from "sonner"
 import { useGeoPricing } from "@/hooks/useGeoPricing"
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter"
@@ -77,8 +78,8 @@ function ButtonPreview({ comp }: { comp: any }) {
   if (comp.style === 'premium-glow') {
     return <AnimatedPremiumButton href="#" text={comp.name} />
   }
-  if (comp.style === 'liquid') {
-    return <button className="relative px-6 py-3 rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 text-white font-semibold hover:scale-105 transition-transform duration-300 shadow-[0_0_20px_-5px_rgba(99,102,241,0.5)]"><span className="relative z-10">{comp.name}</span></button>
+  if (comp.style === 'digital-hover') {
+    return <div className="scale-[0.8] origin-center"><DigitalHoverButton label={comp.name} /></div>
   }
   if (comp.style === 'magnetic') {
     return <button className="px-6 py-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-white font-medium hover:bg-zinc-800 transition-colors shadow-xl shadow-black/50 hover:-translate-y-1">{comp.name}</button>
