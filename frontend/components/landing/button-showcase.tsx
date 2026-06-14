@@ -270,7 +270,7 @@ export function ButtonShowcase() {
                   <div
                     className={`bg-dot-grid relative flex min-h-[10rem] items-center justify-center p-6 transition-all duration-300 ${
                       !isPremium
-                        ? "pointer-events-none select-none opacity-40 grayscale"
+                        ? "pointer-events-none opacity-40 grayscale select-none"
                         : ""
                     }`}
                   >
@@ -295,7 +295,7 @@ export function ButtonShowcase() {
 
                   {/* Minimal Lock Icon for Non-Premium Buttons */}
                   {!isPremium && (
-                    <div className="absolute right-3 top-3 z-20 flex size-7 items-center justify-center rounded-full border border-border/40 bg-background/60 text-foreground/40 shadow-sm">
+                    <div className="absolute top-3 right-3 z-20 flex size-7 items-center justify-center rounded-full border border-border/40 bg-background/60 text-foreground/40 shadow-sm">
                       <svg
                         fill="none"
                         stroke="currentColor"
@@ -351,7 +351,7 @@ export function ButtonShowcase() {
                     <button
                       type="button"
                       disabled={!isPremium}
-                      className={`flex flex-1 items-center justify-center gap-1.5 py-2.5 font-mono text-[10px] uppercase tracking-wider transition-colors ${
+                      className={`flex flex-1 items-center justify-center gap-1.5 py-2.5 font-mono text-[10px] tracking-wider uppercase transition-colors ${
                         !isPremium
                           ? "cursor-not-allowed text-foreground/30"
                           : "text-foreground/50 hover:bg-primary/[0.06] hover:text-primary"
@@ -373,7 +373,7 @@ export function ButtonShowcase() {
                       type="button"
                       disabled={!isPremium || isProcessing === btn.id}
                       onClick={() => handleBuyNow(btn.id)}
-                      className={`flex flex-1 items-center justify-center gap-1.5 py-2.5 font-mono text-[10px] uppercase tracking-wider transition-colors ${
+                      className={`flex flex-1 items-center justify-center gap-1.5 py-2.5 font-mono text-[10px] tracking-wider uppercase transition-colors ${
                         !isPremium || isProcessing === btn.id
                           ? "cursor-not-allowed text-foreground/30"
                           : "text-primary hover:bg-primary/[0.08]"

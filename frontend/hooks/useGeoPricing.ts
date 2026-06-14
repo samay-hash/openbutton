@@ -19,8 +19,8 @@ export function useGeoPricing() {
     }
 
     fetch('https://ipapi.co/json/')
-      .then(res => res.json() as Promise<{ country_code?: string }>)
-      .then(data => {
+      .then(res => res.json())
+      .then((data: any) => {
         const detectedCurrency = data.country_code === 'IN' ? 'INR' : 'USD';
         setCurrency(detectedCurrency);
         localStorage.setItem('openbutton_currency', detectedCurrency);

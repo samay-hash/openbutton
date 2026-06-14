@@ -106,7 +106,7 @@ export default function SignupPage() {
                 onChange={(e) => setName(e.target.value)}
                 required
                 autoComplete="name"
-                className="w-full rounded-xl border border-border/60 bg-muted/30 px-4 py-3 text-sm outline-none transition-all placeholder:text-muted-foreground/50 focus:border-primary/50 focus:bg-background focus:ring-4 focus:ring-primary/10"
+                className="w-full rounded-xl border border-border/60 bg-muted/30 px-4 py-3 text-sm transition-all outline-none placeholder:text-muted-foreground/50 focus:border-primary/50 focus:bg-background focus:ring-4 focus:ring-primary/10"
                 placeholder="Your Name"
               />
             </div>
@@ -122,7 +122,7 @@ export default function SignupPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 autoComplete="email"
-                className="w-full rounded-xl border border-border/60 bg-muted/30 px-4 py-3 text-sm outline-none transition-all placeholder:text-muted-foreground/50 focus:border-primary/50 focus:bg-background focus:ring-4 focus:ring-primary/10"
+                className="w-full rounded-xl border border-border/60 bg-muted/30 px-4 py-3 text-sm transition-all outline-none placeholder:text-muted-foreground/50 focus:border-primary/50 focus:bg-background focus:ring-4 focus:ring-primary/10"
                 placeholder="name@example.com"
               />
             </div>
@@ -139,7 +139,7 @@ export default function SignupPage() {
                 required
                 minLength={6}
                 autoComplete="new-password"
-                className="w-full rounded-xl border border-border/60 bg-muted/30 px-4 py-3 text-sm outline-none transition-all placeholder:text-muted-foreground/50 focus:border-primary/50 focus:bg-background focus:ring-4 focus:ring-primary/10"
+                className="w-full rounded-xl border border-border/60 bg-muted/30 px-4 py-3 text-sm transition-all outline-none placeholder:text-muted-foreground/50 focus:border-primary/50 focus:bg-background focus:ring-4 focus:ring-primary/10"
                 placeholder="Create a strong password"
               />
             </div>
@@ -175,7 +175,7 @@ export default function SignupPage() {
 
           <div className="mt-8 text-center text-sm text-muted-foreground">
             Already have an account?{" "}
-            <Link href="/login" className="font-semibold text-foreground hover:text-primary transition-colors">
+            <Link href="/login" className="font-semibold text-foreground transition-colors hover:text-primary">
               Sign in
             </Link>
           </div>

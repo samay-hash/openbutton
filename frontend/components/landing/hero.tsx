@@ -78,7 +78,7 @@ function HeroImagePreview() {
             <img
               src="/wall.png"
               alt="OpenButton Preview"
-              className="w-full h-auto object-cover object-top opacity-95 transition-opacity duration-700 hover:opacity-100"
+              className="h-auto w-full object-cover object-top opacity-95 transition-opacity duration-700 hover:opacity-100"
             />
             {/* Subtle inner shadow over image to blend it nicely */}
             <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_20px_rgba(0,0,0,0.1)] dark:shadow-[inset_0_0_20px_rgba(0,0,0,0.4)]" />
@@ -166,7 +166,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease, delay: 0.3 }}
-            className="mt-6 max-w-2xl text-[16px] leading-relaxed text-balance text-foreground/60 sm:text-[18px] font-medium"
+            className="mt-6 max-w-2xl text-[16px] leading-relaxed font-medium text-balance text-foreground/60 sm:text-[18px]"
           >
             Copy. Paste. Ship.
           </motion.p>
@@ -194,7 +194,7 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, ease, delay: 0.7 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-4 text-[13px] text-foreground/50 sm:gap-6 font-medium"
+            className="mt-8 flex flex-wrap items-center justify-center gap-4 text-[13px] font-medium text-foreground/50 sm:gap-6"
           >
             <span className="flex items-center gap-1.5 font-mono">
               <span className="text-foreground/80">

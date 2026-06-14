@@ -63,13 +63,13 @@ export default function ChangelogPage() {
             className="relative pl-8 sm:pl-32"
           >
             {/* Timeline line */}
-            <div className="absolute bottom-0 left-[11px] top-2 w-[2px] bg-border/40 sm:left-[107px]" />
+            <div className="absolute top-2 bottom-0 left-[11px] w-[2px] bg-border/40 sm:left-[107px]" />
             
             {/* Timeline dot */}
-            <div className="absolute left-0 top-2 size-6 rounded-full border-4 border-background bg-primary sm:left-[96px]" />
+            <div className="absolute top-2 left-0 size-6 rounded-full border-4 border-background bg-primary sm:left-[96px]" />
             
             {/* Date (desktop) */}
-            <div className="hidden sm:block absolute left-0 top-2.5 w-[80px] text-right font-mono text-[11px] font-medium text-foreground/50">
+            <div className="absolute top-2.5 left-0 hidden w-[80px] text-right font-mono text-[11px] font-medium text-foreground/50 sm:block">
               {release.date}
             </div>
 
@@ -79,8 +79,8 @@ export default function ChangelogPage() {
                 {release.date}
               </div>
               
-              <div className="flex items-center gap-3 mb-3">
-                <span className="rounded-md bg-primary/10 px-2 py-1 font-mono text-[11px] font-bold text-primary border border-primary/20">
+              <div className="mb-3 flex items-center gap-3">
+                <span className="rounded-md border border-primary/20 bg-primary/10 px-2 py-1 font-mono text-[11px] font-bold text-primary">
                   {release.version}
                 </span>
                 <h2 className="text-lg font-bold tracking-tight text-foreground">{release.title}</h2>

@@ -69,11 +69,11 @@ export default function UpcomingPage() {
             className="group relative overflow-hidden rounded-[20px] border border-border/40 bg-background/50 shadow-sm transition-all hover:border-primary/30 hover:bg-background hover:shadow-md"
           >
             {/* Top area imitating component preview */}
-            <div className="relative m-2 flex h-[140px] flex-col justify-center rounded-[16px] overflow-hidden bg-dot-grid border border-border/40 transition-colors duration-300">
-              <div className="absolute top-4 left-4 rounded-md bg-background px-2 py-1 font-mono text-[10px] font-bold tracking-wider text-primary border border-primary/20">
+            <div className="bg-dot-grid relative m-2 flex h-[140px] flex-col justify-center overflow-hidden rounded-[16px] border border-border/40 transition-colors duration-300">
+              <div className="absolute top-4 left-4 rounded-md border border-primary/20 bg-background px-2 py-1 font-mono text-[10px] font-bold tracking-wider text-primary">
                 {item.category}
               </div>
-              <div className="absolute top-4 right-4 flex items-center gap-1.5 rounded-full bg-background px-2.5 py-1 text-[11px] font-medium text-foreground/50 border border-border/60">
+              <div className="absolute top-4 right-4 flex items-center gap-1.5 rounded-full border border-border/60 bg-background px-2.5 py-1 text-[11px] font-medium text-foreground/50">
                 <span className="relative flex size-1.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-75"></span>
                   <span className="relative inline-flex size-1.5 rounded-full bg-orange-500"></span>
@@ -81,7 +81,7 @@ export default function UpcomingPage() {
                 In Development
               </div>
               
-              <div className="text-center font-mono text-sm tracking-widest text-foreground/30 uppercase opacity-50 transition-opacity group-hover:opacity-100 group-hover:text-primary/40">
+              <div className="text-center font-mono text-sm tracking-widest text-foreground/30 uppercase opacity-50 transition-opacity group-hover:text-primary/40 group-hover:opacity-100">
                 {item.id}
               </div>
             </div>
@@ -114,10 +114,10 @@ export default function UpcomingPage() {
         className="mt-12 rounded-[24px] border border-primary/20 bg-primary/[0.03] p-8 text-center sm:p-12"
       >
         <h2 className="text-xl font-bold sm:text-2xl">Shape the future of OpenButton</h2>
-        <p className="mx-auto mt-3 max-w-lg text-[14px] text-foreground/60 leading-relaxed">
+        <p className="mx-auto mt-3 max-w-lg text-[14px] leading-relaxed text-foreground/60">
           We build what our community wants. If there&apos;s a specific component, guide, or template you&apos;d like to see, let us know!
         </p>
-        <button className="mt-6 rounded-full bg-primary px-8 py-3 text-sm font-bold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:scale-[1.02] active:scale-[0.98]">
+        <button className="mt-6 rounded-full bg-primary px-8 py-3 text-sm font-bold text-primary-foreground shadow-sm transition-all hover:scale-[1.02] hover:bg-primary/90 active:scale-[0.98]">
           Request a Feature
         </button>
       </motion.div>

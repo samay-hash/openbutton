@@ -73,10 +73,10 @@ export function DashboardHeader() {
           >
             {/* Avatar */}
             <div className="flex size-6 items-center justify-center rounded-full bg-primary/15 text-primary">
-              <span className="font-mono text-[10px] font-bold leading-none">{initials}</span>
+              <span className="font-mono text-[10px] leading-none font-bold">{initials}</span>
             </div>
             <div className="hidden flex-col items-start sm:flex">
-              <span className="text-[12px] font-semibold leading-none text-foreground">
+              <span className="text-[12px] leading-none font-semibold text-foreground">
                 {userName || "User"}
               </span>
               {userEmail && (
@@ -100,7 +100,7 @@ export function DashboardHeader() {
           {menuOpen && (
             <>
               <div className="fixed inset-0 z-40" onClick={() => setMenuOpen(false)} />
-              <div className="absolute right-0 top-full z-50 mt-1.5 w-52 overflow-hidden rounded-xl border border-border/60 bg-background/95 shadow-xl shadow-black/10 backdrop-blur-xl">
+              <div className="absolute top-full right-0 z-50 mt-1.5 w-52 overflow-hidden rounded-xl border border-border/60 bg-background/95 shadow-xl shadow-black/10 backdrop-blur-xl">
                 {/* Profile section */}
                 <div className="border-b border-border/40 px-4 py-3">
                   <div className="flex items-center gap-2.5">

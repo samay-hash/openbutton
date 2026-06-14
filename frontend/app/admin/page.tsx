@@ -184,7 +184,7 @@ export default function AdminPage() {
           <div className="rounded-3xl border border-[var(--rail)] bg-background/50 p-8 shadow-2xl backdrop-blur-xl">
             <form onSubmit={handleLogin} className="space-y-6">
               <div className="space-y-3">
-                <label className="text-xs font-medium uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+                <label className="flex items-center gap-2 text-xs font-medium tracking-widest text-muted-foreground uppercase">
                   <KeyRound className="h-3.5 w-3.5" />
                   Master Secret
                 </label>
@@ -192,14 +192,14 @@ export default function AdminPage() {
                   type="password"
                   value={secret}
                   onChange={(e) => setSecret(e.target.value)}
-                  className="w-full rounded-xl border border-[var(--rail)] bg-background/50 px-4 py-3 text-sm text-foreground outline-none transition-all focus:border-foreground focus:ring-1 focus:ring-foreground"
+                  className="w-full rounded-xl border border-[var(--rail)] bg-background/50 px-4 py-3 text-sm text-foreground transition-all outline-none focus:border-foreground focus:ring-1 focus:ring-foreground"
                   placeholder="••••••••••••"
                   required
                 />
               </div>
               <button
                 type="submit"
-                className="w-full rounded-xl bg-foreground px-4 py-3 text-sm font-semibold text-background transition-all hover:bg-foreground/90 hover:scale-[1.02] active:scale-[0.98]"
+                className="w-full rounded-xl bg-foreground px-4 py-3 text-sm font-semibold text-background transition-all hover:scale-[1.02] hover:bg-foreground/90 active:scale-[0.98]"
               >
                 Authenticate
               </button>
@@ -212,7 +212,7 @@ export default function AdminPage() {
 
   return (
     <main
-      className="dark relative isolate min-h-svh bg-background text-foreground pb-20"
+      className="dark relative isolate min-h-svh bg-background pb-20 text-foreground"
       style={
         {
           "--rail": "color-mix(in oklch, var(--foreground) 20%, transparent)",
@@ -235,7 +235,7 @@ export default function AdminPage() {
       </div>
 
       <div className={`sticky top-0 z-50 ${CONTENT_WIDTH}`}>
-        <div className="flex h-16 items-center justify-between border-b border-[var(--rail)] bg-background/80 backdrop-blur-xl px-4 sm:px-6">
+        <div className="flex h-16 items-center justify-between border-b border-[var(--rail)] bg-background/80 px-4 backdrop-blur-xl sm:px-6">
           <div className="flex items-center gap-3">
             <ShieldCheck className="h-5 w-5" />
             <h1 className="text-sm font-medium tracking-wide">Admin Portal</h1>
@@ -268,23 +268,23 @@ export default function AdminPage() {
             {/* Stats Grid */}
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
               <div className="rounded-2xl border border-[var(--rail)] bg-background/40 p-6 backdrop-blur-sm transition-colors hover:bg-background/60">
-                <div className="flex items-center gap-3 text-muted-foreground mb-4">
+                <div className="mb-4 flex items-center gap-3 text-muted-foreground">
                   <Users className="h-4 w-4" />
-                  <p className="text-xs font-medium uppercase tracking-wider">Total Users</p>
+                  <p className="text-xs font-medium tracking-wider uppercase">Total Users</p>
                 </div>
                 <h2 className="text-4xl font-semibold tracking-tight">{users.length}</h2>
               </div>
               <div className="rounded-2xl border border-[var(--rail)] bg-background/40 p-6 backdrop-blur-sm transition-colors hover:bg-background/60">
-                <div className="flex items-center gap-3 text-muted-foreground mb-4">
+                <div className="mb-4 flex items-center gap-3 text-muted-foreground">
                   <ShoppingBag className="h-4 w-4" />
-                  <p className="text-xs font-medium uppercase tracking-wider">Total Purchases</p>
+                  <p className="text-xs font-medium tracking-wider uppercase">Total Purchases</p>
                 </div>
                 <h2 className="text-4xl font-semibold tracking-tight">{purchases.length}</h2>
               </div>
               <div className="rounded-2xl border border-[var(--rail)] bg-background/40 p-6 backdrop-blur-sm transition-colors hover:bg-background/60">
-                <div className="flex items-center gap-3 text-muted-foreground mb-4">
+                <div className="mb-4 flex items-center gap-3 text-muted-foreground">
                   <AlertCircle className="h-4 w-4" />
-                  <p className="text-xs font-medium uppercase tracking-wider">Pending Access</p>
+                  <p className="text-xs font-medium tracking-wider uppercase">Pending Access</p>
                 </div>
                 <h2 className="text-4xl font-semibold tracking-tight text-yellow-500">
                   {purchases.filter(p => p.status === "PENDING").length}
@@ -293,7 +293,7 @@ export default function AdminPage() {
             </div>
 
             {/* Main Content Area */}
-            <div className="mt-12 rounded-3xl border border-[var(--rail)] bg-background/50 backdrop-blur-xl overflow-hidden">
+            <div className="mt-12 overflow-hidden rounded-3xl border border-[var(--rail)] bg-background/50 backdrop-blur-xl">
               {/* Tabs */}
               <div className="flex flex-wrap items-center gap-2 border-b border-[var(--rail)] p-4 sm:px-6">
                 {[
@@ -306,8 +306,8 @@ export default function AdminPage() {
                     onClick={() => setActiveTab(tab.id as any)}
                     className={`relative flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all ${
                       activeTab === tab.id 
-                        ? "text-foreground bg-foreground/5" 
-                        : "text-muted-foreground hover:text-foreground hover:bg-foreground/5"
+                        ? "bg-foreground/5 text-foreground" 
+                        : "text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
                     }`}
                   >
                     <tab.icon className="h-4 w-4" />
@@ -316,7 +316,7 @@ export default function AdminPage() {
                 ))}
               </div>
 
-              <div className="p-4 sm:p-6 min-h-[500px]">
+              <div className="min-h-[500px] p-4 sm:p-6">
                 <AnimatePresence mode="wait">
                   {/* USERS TAB */}
                   {activeTab === "users" && (
@@ -329,13 +329,13 @@ export default function AdminPage() {
                     >
                       <div className="mb-6 flex items-center gap-4">
                         <div className="relative w-full max-w-sm">
-                          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                          <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                           <input
                             type="text"
                             placeholder="Search users..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full rounded-xl border border-[var(--rail)] bg-background/50 py-2.5 pl-10 pr-4 text-sm outline-none transition-all focus:border-foreground"
+                            className="w-full rounded-xl border border-[var(--rail)] bg-background/50 py-2.5 pr-4 pl-10 text-sm transition-all outline-none focus:border-foreground"
                           />
                         </div>
                       </div>
@@ -383,13 +383,13 @@ export default function AdminPage() {
                     >
                       <div className="mb-6 flex items-center gap-4">
                         <div className="relative w-full max-w-sm">
-                          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                          <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                           <input
                             type="text"
                             placeholder="Search purchases..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full rounded-xl border border-[var(--rail)] bg-background/50 py-2.5 pl-10 pr-4 text-sm outline-none transition-all focus:border-foreground"
+                            className="w-full rounded-xl border border-[var(--rail)] bg-background/50 py-2.5 pr-4 pl-10 text-sm transition-all outline-none focus:border-foreground"
                           />
                         </div>
                       </div>
@@ -411,7 +411,7 @@ export default function AdminPage() {
                               <tr key={p._id} className="transition-colors hover:bg-foreground/5">
                                 <td className="px-6 py-4">
                                   <div className="font-medium">{p.userId?.name || "Unknown"}</div>
-                                  <div className="text-xs text-muted-foreground mt-0.5">{p.userId?.email || "No email"}</div>
+                                  <div className="mt-0.5 text-xs text-muted-foreground">{p.userId?.email || "No email"}</div>
                                 </td>
                                 <td className="px-6 py-4 text-xs font-semibold tracking-wider text-muted-foreground uppercase">{p.type}</td>
                                 <td className="px-6 py-4 font-mono text-sm">{p.componentId || "-"}</td>
@@ -468,28 +468,28 @@ export default function AdminPage() {
 
                       <form onSubmit={handleFixPurchase} className="space-y-6">
                         <div className="space-y-3">
-                          <label className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+                          <label className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
                             User Email <span className="text-foreground">*</span>
                           </label>
                           <input
                             type="email"
                             value={fixEmail}
                             onChange={(e) => setFixEmail(e.target.value)}
-                            className="w-full rounded-xl border border-[var(--rail)] bg-background/50 px-4 py-3.5 text-sm outline-none transition-all focus:border-foreground"
+                            className="w-full rounded-xl border border-[var(--rail)] bg-background/50 px-4 py-3.5 text-sm transition-all outline-none focus:border-foreground"
                             placeholder="customer@example.com"
                             required
                           />
                         </div>
 
                         <div className="space-y-3">
-                          <label className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+                          <label className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
                             Component ID <span className="text-foreground">*</span>
                           </label>
                           <input
                             type="text"
                             value={fixComponentId}
                             onChange={(e) => setFixComponentId(e.target.value)}
-                            className="w-full rounded-xl border border-[var(--rail)] bg-background/50 px-4 py-3.5 font-mono text-sm outline-none transition-all focus:border-foreground"
+                            className="w-full rounded-xl border border-[var(--rail)] bg-background/50 px-4 py-3.5 font-mono text-sm transition-all outline-none focus:border-foreground"
                             placeholder="btn-8"
                             required
                           />
@@ -497,22 +497,22 @@ export default function AdminPage() {
 
                         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                           <div className="space-y-3">
-                            <label className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Order ID (Optional)</label>
+                            <label className="text-xs font-medium tracking-widest text-muted-foreground uppercase">Order ID (Optional)</label>
                             <input
                               type="text"
                               value={fixOrderId}
                               onChange={(e) => setFixOrderId(e.target.value)}
-                              className="w-full rounded-xl border border-[var(--rail)] bg-background/20 px-4 py-3 font-mono text-sm outline-none transition-all focus:border-foreground"
+                              className="w-full rounded-xl border border-[var(--rail)] bg-background/20 px-4 py-3 font-mono text-sm transition-all outline-none focus:border-foreground"
                               placeholder="order_xxx"
                             />
                           </div>
                           <div className="space-y-3">
-                            <label className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Payment ID (Optional)</label>
+                            <label className="text-xs font-medium tracking-widest text-muted-foreground uppercase">Payment ID (Optional)</label>
                             <input
                               type="text"
                               value={fixPaymentId}
                               onChange={(e) => setFixPaymentId(e.target.value)}
-                              className="w-full rounded-xl border border-[var(--rail)] bg-background/20 px-4 py-3 font-mono text-sm outline-none transition-all focus:border-foreground"
+                              className="w-full rounded-xl border border-[var(--rail)] bg-background/20 px-4 py-3 font-mono text-sm transition-all outline-none focus:border-foreground"
                               placeholder="pay_xxx"
                             />
                           </div>
@@ -521,7 +521,7 @@ export default function AdminPage() {
                         <div className="pt-4">
                           <button
                             type="submit"
-                            className="w-full rounded-xl bg-foreground px-4 py-4 font-semibold text-background transition-all hover:bg-foreground/90 hover:scale-[1.02] active:scale-[0.98]"
+                            className="w-full rounded-xl bg-foreground px-4 py-4 font-semibold text-background transition-all hover:scale-[1.02] hover:bg-foreground/90 active:scale-[0.98]"
                           >
                             Grant Access
                           </button>

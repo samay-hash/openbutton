@@ -15,8 +15,170 @@ import { useGeoPricing } from "@/hooks/useGeoPricing"
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter"
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism"
 
-const PREMIUM_CODE = "\"use client\"\n\nimport React, { useState, useRef, useEffect } from 'react';\n\nexport default function DigitalHoverButton({ label = \"Digital Hover\" }: { label?: string }) {\n  const buttonRef = useRef<HTMLButtonElement>(null);\n  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });\n  const [isHovered, setIsHovered] = useState(false);\n  const [isPressed, setIsPressed] = useState(false);\n\n  useEffect(() => {\n    const handleMouseMove = (e: MouseEvent) => {\n      if (buttonRef.current && isHovered) {\n        const rect = buttonRef.current.getBoundingClientRect();\n        setMousePosition({\n          x: e.clientX - rect.left,\n          y: e.clientY - rect.top,\n        });\n      }\n    };\n\n    window.addEventListener('mousemove', handleMouseMove);\n    return () => window.removeEventListener('mousemove', handleMouseMove);\n  }, [isHovered]);\n\n  return (\n    <div className=\"relative group\">\n      {/* Outer ambient glow that expands on hover */}\n      <div \n        className={`absolute -inset-1 bg-gradient-to-r from-zinc-200/80 via-slate-200/80 to-gray-200/80 dark:from-zinc-500/30 dark:via-slate-500/30 dark:to-gray-500/30 rounded-2xl blur-xl transition-all duration-1000 ease-out ${\n          isHovered ? 'opacity-100 scale-105' : 'opacity-0 scale-90'\n        }`}\n      />\n      \n      <button\n        ref={buttonRef}\n        onMouseEnter={() => setIsHovered(true)}\n        onMouseLeave={() => {\n          setIsHovered(false);\n          setIsPressed(false);\n        }}\n        onMouseDown={() => setIsPressed(true)}\n        onMouseUp={() => setIsPressed(false)}\n        className={`relative flex items-center justify-center gap-2 px-6 py-3 rounded-xl overflow-hidden outline-none bg-white dark:bg-[#0a0a0f] border border-zinc-200 dark:border-white/5 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] ${\n          isPressed \n            ? 'scale-[0.98] shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)]' \n            : 'shadow-[0_2px_10px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,1)] dark:shadow-[0_4px_24px_-8px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.05)]'\n        }`}\n      >\n        {/* Dynamic spotlight that follows cursor */}\n        <div \n          className=\"absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none mix-blend-overlay dark:mix-blend-screen\"\n          style={{\n            background: isHovered \n              ? `radial-gradient(120px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(200,200,200,0.2), transparent 50%)` \n              : 'transparent',\n          }}\n        />\n\n        {/* Soft gradient background layer */}\n        <div \n          className={`absolute inset-0 bg-gradient-to-b from-black/[0.02] dark:from-white/[0.03] to-transparent pointer-events-none transition-opacity duration-500 ${\n            isHovered ? 'opacity-100' : 'opacity-50'\n          }`}\n        />\n\n        {/* Top edge highlight for 3D effect */}\n        <div className=\"absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white dark:via-white/20 to-transparent mix-blend-overlay\" />\n        {/* Bottom edge glow */}\n        <div className={`absolute inset-x-6 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-zinc-400/40 dark:via-zinc-500/40 to-transparent blur-sm transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`} />\n        <div className={`absolute inset-x-10 bottom-0 h-px bg-gradient-to-r from-transparent via-zinc-300/50 dark:via-zinc-400/50 to-transparent transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`} />\n\n        {/* Shine sweep effect */}\n        <div \n          className=\"absolute top-0 bottom-0 w-32 bg-gradient-to-r from-transparent via-black/5 dark:via-white/10 to-transparent skew-x-[25deg] transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none\"\n          style={{\n            transform: isHovered ? 'translateX(300%)' : 'translateX(-200%)'\n          }}\n        />\n\n        {/* Content Container */}\n        <div className=\"relative z-10 flex items-center justify-center\">\n          <span className={`text-sm font-semibold tracking-wide transition-all duration-500 ${\n            isHovered ? 'text-black dark:text-white drop-shadow-[0_0_12px_rgba(0,0,0,0.1)] dark:drop-shadow-[0_0_12px_rgba(255,255,255,0.4)]' : 'text-zinc-700 dark:text-zinc-400'\n          }`}>\n           {label}\n          </span>\n        </div>\n      </button>\n    </div>\n  );\n}\";
-
+const COMPONENT_DETAILS: Record<string, { code: string, filename: string, deps: string, install: string }> = {
+  'premium-glow': {
+    filename: 'AnimatedPremiumButton.tsx',
+    deps: 'lucide-react · next',
+    install: 'npm i lucide-react',
+    code: [
+      "\"use client\"",
+      "",
+      "import React from \"react\"",
+      "import Link from \"next/link\"",
+      "import { Calendar } from \"lucide-react\"",
+      "",
+      "interface AnimatedPremiumButtonProps {",
+      "  href: string",
+      "  text: string",
+      "  icon?: React.ReactNode",
+      "  onClick?: (e: React.MouseEvent) => void",
+      "}",
+      "",
+      "export function AnimatedPremiumButton({",
+      "  href,",
+      "  text,",
+      "  icon = <Calendar className=\"size-4\" />,",
+      "  onClick,",
+      "}: AnimatedPremiumButtonProps) {",
+      "  return (",
+      "    <div className=\"group relative overflow-hidden rounded-[13px] bg-border/20 p-[1.5px] shadow-sm transition-all hover:shadow-md dark:bg-border/40\">",
+      "      {/* Animated Glow Wrapper */}",
+      "      <div",
+      "        className=\"absolute inset-0 z-0 opacity-80 transition-opacity duration-700 group-hover:opacity-100\"",
+      "        style={{",
+      "          maskImage:",
+      "            \"radial-gradient(circle at 100% 0%, black 0%, transparent 45%), radial-gradient(circle at 0% 100%, black 0%, transparent 45%)\",",
+      "          WebkitMaskImage:",
+      "            \"radial-gradient(circle at 100% 0%, black 0%, transparent 45%), radial-gradient(circle at 0% 100%, black 0%, transparent 45%)\",",
+      "        }}",
+      "      >",
+      "        <div className=\"absolute inset-[-1000%] animate-[spin_6s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#3b82f6_40%,transparent_80%)] dark:bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#ffffff_40%,transparent_80%)]\" />",
+      "      </div>",
+      "",
+      "      {/* Inner Button Background */}",
+      "      <div className=\"relative z-10 rounded-[11px] bg-background/95 backdrop-blur-sm transition-colors hover:bg-background/80\">",
+      "        <Link",
+      "          href={href}",
+      "          onClick={onClick}",
+      "          className=\"flex h-12 items-center justify-center gap-2 rounded-[11px] px-8 text-[15px] font-medium text-foreground\"",
+      "        >",
+      "          {/* Animated Icon Sliding Effect */}",
+      "          <div className=\"relative flex h-4 w-4 items-center justify-center overflow-hidden\">",
+      "            <div className=\"absolute transition-transform duration-500 ease-out group-hover:-translate-y-[150%]\">",
+      "              {icon}",
+      "            </div>",
+      "            <div className=\"absolute translate-y-[150%] transition-transform duration-500 ease-out group-hover:translate-y-0\">",
+      "              {icon}",
+      "            </div>",
+      "          </div>",
+      "          <span>{text}</span>",
+      "        </Link>",
+      "      </div>",
+      "    </div>",
+      "  )",
+      "}"
+    ].join('\n')
+  },
+  'digital-hover': {
+    filename: 'DigitalHoverButton.tsx',
+    deps: 'react',
+    install: 'npm i react',
+    code: [
+      "\"use client\"",
+      "",
+      "import React, { useState, useRef, useEffect } from 'react';",
+      "",
+      "export default function DigitalHoverButton({ label = \"Digital Hover\" }: { label?: string }) {",
+      "  const buttonRef = useRef<HTMLButtonElement>(null);",
+      "  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });",
+      "  const [isHovered, setIsHovered] = useState(false);",
+      "  const [isPressed, setIsPressed] = useState(false);",
+      "",
+      "  useEffect(() => {",
+      "    const handleMouseMove = (e: MouseEvent) => {",
+      "      if (buttonRef.current && isHovered) {",
+      "        const rect = buttonRef.current.getBoundingClientRect();",
+      "        setMousePosition({",
+      "          x: e.clientX - rect.left,",
+      "          y: e.clientY - rect.top,",
+      "        });",
+      "      }",
+      "    };",
+      "",
+      "    window.addEventListener('mousemove', handleMouseMove);",
+      "    return () => window.removeEventListener('mousemove', handleMouseMove);",
+      "  }, [isHovered]);",
+      "",
+      "  return (",
+      "    <div className=\"relative group\">",
+      "      {/* Outer ambient glow that expands on hover */}",
+      "      <div ",
+      "        className={`absolute -inset-1 bg-gradient-to-r from-zinc-200/80 via-slate-200/80 to-gray-200/80 dark:from-zinc-500/30 dark:via-slate-500/30 dark:to-gray-500/30 rounded-2xl blur-xl transition-all duration-1000 ease-out ${",
+      "          isHovered ? 'opacity-100 scale-105' : 'opacity-0 scale-90'",
+      "        }`}",
+      "      />",
+      "      ",
+      "      <button",
+      "        ref={buttonRef}",
+      "        onMouseEnter={() => setIsHovered(true)}",
+      "        onMouseLeave={() => {",
+      "          setIsHovered(false);",
+      "          setIsPressed(false);",
+      "        }}",
+      "        onMouseDown={() => setIsPressed(true)}",
+      "        onMouseUp={() => setIsPressed(false)}",
+      "        className={`relative flex items-center justify-center gap-2 px-6 py-3 rounded-xl overflow-hidden outline-none bg-white dark:bg-[#0a0a0f] border border-zinc-200 dark:border-white/5 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] ${",
+      "          isPressed ",
+      "            ? 'scale-[0.98] shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)]' ",
+      "            : 'shadow-[0_2px_10px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,1)] dark:shadow-[0_4px_24px_-8px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.05)]'",
+      "        }`}",
+      "      >",
+      "        {/* Dynamic spotlight that follows cursor */}",
+      "        <div ",
+      "          className=\"absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none mix-blend-overlay dark:mix-blend-screen\"",
+      "          style={{",
+      "            background: isHovered ",
+      "              ? `radial-gradient(120px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(200,200,200,0.2), transparent 50%)` ",
+      "              : 'transparent',",
+      "          }}",
+      "        />",
+      "",
+      "        {/* Soft gradient background layer */}",
+      "        <div ",
+      "          className={`absolute inset-0 bg-gradient-to-b from-black/[0.02] dark:from-white/[0.03] to-transparent pointer-events-none transition-opacity duration-500 ${",
+      "            isHovered ? 'opacity-100' : 'opacity-50'",
+      "          }`}",
+      "        />",
+      "",
+      "        {/* Top edge highlight for 3D effect */}",
+      "        <div className=\"absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white dark:via-white/20 to-transparent mix-blend-overlay\" />",
+      "        {/* Bottom edge glow */}",
+      "        <div className={`absolute inset-x-6 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-zinc-400/40 dark:via-zinc-500/40 to-transparent blur-sm transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`} />",
+      "        <div className={`absolute inset-x-10 bottom-0 h-px bg-gradient-to-r from-transparent via-zinc-300/50 dark:via-zinc-400/50 to-transparent transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`} />",
+      "",
+      "        {/* Shine sweep effect */}",
+      "        <div ",
+      "          className=\"absolute top-0 bottom-0 w-32 bg-gradient-to-r from-transparent via-black/5 dark:via-white/10 to-transparent skew-x-[25deg] transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none\"",
+      "          style={{",
+      "            transform: isHovered ? 'translateX(300%)' : 'translateX(-200%)'",
+      "          }}",
+      "        />",
+      "",
+      "        {/* Content Container */}",
+      "        <div className=\"relative z-10 flex items-center justify-center\">",
+      "          <span className={`text-sm font-semibold tracking-wide transition-all duration-500 ${",
+      "            isHovered ? 'text-black dark:text-white drop-shadow-[0_0_12px_rgba(0,0,0,0.1)] dark:drop-shadow-[0_0_12px_rgba(255,255,255,0.4)]' : 'text-zinc-700 dark:text-zinc-400'",
+      "          }`}>",
+      "           {label}",
+      "          </span>",
+      "        </div>",
+      "      </button>",
+      "    </div>",
+      "  );",
+      "}"
+    ].join('\n')
+  }
+};
 const INITIAL_COMPONENTS: any[] = []
 
 function ButtonPreview({ comp }: { comp: any }) {
@@ -27,51 +189,51 @@ function ButtonPreview({ comp }: { comp: any }) {
     return <DigitalHoverButton label={comp.name} />
   }
   if (comp.style === 'magnetic') {
-    return <button className="px-6 py-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-white font-medium hover:bg-zinc-800 transition-colors shadow-xl shadow-black/50 hover:-translate-y-1">{comp.name}</button>
+    return <button className="rounded-2xl border border-zinc-800 bg-zinc-900 px-6 py-3 font-medium text-white shadow-xl shadow-black/50 transition-colors hover:-translate-y-1 hover:bg-zinc-800">{comp.name}</button>
   }
   if (comp.style === 'aurora') {
-    return <button className="px-6 py-3 rounded-lg bg-gradient-to-r from-teal-400 to-emerald-400 text-black font-bold hover:shadow-[0_0_30px_-5px_rgba(52,211,153,0.5)] transition-all hover:scale-105">{comp.name}</button>
+    return <button className="rounded-lg bg-gradient-to-r from-teal-400 to-emerald-400 px-6 py-3 font-bold text-black transition-all hover:scale-105 hover:shadow-[0_0_30px_-5px_rgba(52,211,153,0.5)]">{comp.name}</button>
   }
   if (comp.style === 'shine') {
-    return <button className="relative overflow-hidden px-6 py-3 rounded-xl bg-slate-900 border border-white/10 text-white font-semibold group"><span className="relative z-10">{comp.name}</span><div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:animate-[shimmer_1.5s_infinite]" /></button>
+    return <button className="group relative overflow-hidden rounded-xl border border-white/10 bg-slate-900 px-6 py-3 font-semibold text-white"><span className="relative z-10">{comp.name}</span><div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:animate-[shimmer_1.5s_infinite]" /></button>
   }
   if (comp.style === 'morph') {
-    return <button className="px-6 py-3 bg-violet-600 text-white font-bold hover:bg-violet-500 transition-all duration-500 rounded-[30%_70%_70%_30%/30%_30%_70%_70%] hover:rounded-[70%_30%_30%_70%/70%_70%_30%_30%]">{comp.name}</button>
+    return <button className="rounded-[30%_70%_70%_30%/30%_30%_70%_70%] bg-violet-600 px-6 py-3 font-bold text-white transition-all duration-500 hover:rounded-[70%_30%_30%_70%/70%_70%_30%_30%] hover:bg-violet-500">{comp.name}</button>
   }
   if (comp.style === 'spotlight') {
-    return <button className="px-6 py-3 rounded-lg bg-zinc-950 border-t-2 border-primary text-white font-medium shadow-[0_-5px_20px_-10px_var(--primary)] hover:bg-zinc-900 transition-colors">{comp.name}</button>
+    return <button className="rounded-lg border-t-2 border-primary bg-zinc-950 px-6 py-3 font-medium text-white shadow-[0_-5px_20px_-10px_var(--primary)] transition-colors hover:bg-zinc-900">{comp.name}</button>
   }
   if (comp.style === 'glass') {
-    return <button className="px-6 py-3 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 text-white font-medium hover:bg-white/10 transition-colors">{comp.name}</button>
+    return <button className="rounded-xl border border-white/10 bg-white/5 px-6 py-3 font-medium text-white backdrop-blur-md transition-colors hover:bg-white/10">{comp.name}</button>
   }
   if (comp.style === 'neon-trace') {
-    return <button className="px-6 py-3 rounded-lg bg-black border border-pink-500 text-pink-500 font-bold hover:shadow-[0_0_20px_rgba(236,72,153,0.5)] hover:bg-pink-500/10 transition-all">{comp.name}</button>
+    return <button className="rounded-lg border border-pink-500 bg-black px-6 py-3 font-bold text-pink-500 transition-all hover:bg-pink-500/10 hover:shadow-[0_0_20px_rgba(236,72,153,0.5)]">{comp.name}</button>
   }
   if (comp.style === 'minimal-dot') {
-    return <button className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 font-medium hover:bg-zinc-800 transition-colors"><span className="size-2 rounded-full bg-emerald-500 animate-pulse" /> {comp.name}</button>
+    return <button className="flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900 px-5 py-2.5 font-medium text-zinc-300 transition-colors hover:bg-zinc-800"><span className="size-2 animate-pulse rounded-full bg-emerald-500" /> {comp.name}</button>
   }
   if (comp.style === 'cyberpunk') {
-    return <button className="px-6 py-3 bg-yellow-400 text-black font-black uppercase tracking-widest border-2 border-yellow-400 hover:bg-black hover:text-yellow-400 transition-colors" style={{ clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)' }}>{comp.name}</button>
+    return <button className="border-2 border-yellow-400 bg-yellow-400 px-6 py-3 font-black tracking-widest text-black uppercase transition-colors hover:bg-black hover:text-yellow-400" style={{ clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)' }}>{comp.name}</button>
   }
   if (comp.style === '3d-push') {
-    return <button className="px-6 py-3 rounded-xl bg-indigo-500 text-white font-bold border-b-4 border-indigo-700 active:border-b-0 active:translate-y-1 transition-all">{comp.name}</button>
+    return <button className="rounded-xl border-b-4 border-indigo-700 bg-indigo-500 px-6 py-3 font-bold text-white transition-all active:translate-y-1 active:border-b-0">{comp.name}</button>
   }
   if (comp.style === 'gradient') {
-    return <button className="px-6 py-3 rounded-full bg-gradient-to-br from-rose-400 via-fuchsia-500 to-indigo-500 text-white font-bold hover:scale-105 transition-transform">{comp.name}</button>
+    return <button className="rounded-full bg-gradient-to-br from-rose-400 via-fuchsia-500 to-indigo-500 px-6 py-3 font-bold text-white transition-transform hover:scale-105">{comp.name}</button>
   }
   if (comp.style === 'glitch') {
-    return <button className="px-6 py-3 bg-black text-white font-bold uppercase tracking-widest border border-white/20 hover:border-red-500 hover:text-red-500 transition-colors">{comp.name}</button>
+    return <button className="border border-white/20 bg-black px-6 py-3 font-bold tracking-widest text-white uppercase transition-colors hover:border-red-500 hover:text-red-500">{comp.name}</button>
   }
   if (comp.style === 'ripple') {
-    return <button className="px-6 py-3 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-700 active:scale-95 transition-all">{comp.name}</button>
+    return <button className="rounded-full bg-blue-600 px-6 py-3 font-medium text-white transition-all hover:bg-blue-700 active:scale-95">{comp.name}</button>
   }
   if (comp.style === 'pixel') {
-    return <button className="px-6 py-3 bg-white text-black font-mono font-bold border-4 border-black shadow-[4px_4px_0_0_#000] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0_0_#000] active:translate-y-[4px] active:translate-x-[4px] active:shadow-none transition-all">{comp.name}</button>
+    return <button className="border-4 border-black bg-white px-6 py-3 font-mono font-bold text-black shadow-[4px_4px_0_0_#000] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_#000] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none">{comp.name}</button>
   }
   
   // Default fallback
   return (
-    <button className="group/btn relative overflow-hidden rounded-xl border border-border/40 bg-background/80 px-6 py-3 text-sm font-semibold text-foreground/80 transition-all duration-500 hover:border-primary/50 hover:bg-background hover:text-foreground hover:shadow-[0_0_20px_-5px_var(--primary)] hover:scale-105 active:scale-95">
+    <button className="group/btn relative overflow-hidden rounded-xl border border-border/40 bg-background/80 px-6 py-3 text-sm font-semibold text-foreground/80 transition-all duration-500 hover:scale-105 hover:border-primary/50 hover:bg-background hover:text-foreground hover:shadow-[0_0_20px_-5px_var(--primary)] active:scale-95">
       <span className="relative z-10">{comp.name}</span>
       <div className="absolute inset-0 z-0 bg-primary/10 opacity-0 transition-opacity duration-300 group-hover/btn:opacity-100" />
     </button>
@@ -204,7 +366,7 @@ export default function ComponentsPage() {
   }
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(PREMIUM_CODE)
+    await navigator.clipboard.writeText(COMPONENT_DETAILS[viewSource || '']?.code || '')
     setCopied(true)
     toast.success("Code copied to clipboard!")
     setTimeout(() => setCopied(false), 2000)
@@ -253,7 +415,7 @@ export default function ComponentsPage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="h-[340px] rounded-[20px] border border-border/40 bg-foreground/[0.02] animate-pulse"
+                className="h-[340px] animate-pulse rounded-[20px] border border-border/40 bg-foreground/[0.02]"
               />
             ))
           ) : (
@@ -272,20 +434,20 @@ export default function ComponentsPage() {
               className={`group relative overflow-hidden rounded-[20px] border bg-white shadow-sm transition-all hover:shadow-md ${isComingSoon ? "border-gray-100 opacity-60" : "border-gray-200"}`}
             >
               {/* Preview area */}
-              <div className={`relative m-2 flex h-[180px] items-center justify-center rounded-[16px] overflow-hidden ${isDark ? 'dark bg-[#0d1117] text-white' : 'bg-[#fafafa] text-black'} transition-colors duration-300`}>
+              <div className={`relative m-2 flex h-[180px] items-center justify-center overflow-hidden rounded-[16px] ${isDark ? 'dark bg-[#0d1117] text-white' : 'bg-[#fafafa] text-black'} transition-colors duration-300`}>
                 {/* Simulated dots background using pseudo-element or SVG */}
                 <div className={`absolute inset-0 opacity-40 ${isDark ? 'bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.1)_1.5px,transparent_1.5px)]' : 'bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.1)_1.5px,transparent_1.5px)]'} bg-[length:16px_16px]`} />
 
                 {!isComingSoon && (
                   <>
                     {/* Top Right Hover Badge */}
-                    <div className={`absolute right-3 top-3 z-10 flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-medium backdrop-blur-md ${isDark ? 'border-gray-700 bg-black/50 text-gray-400' : 'border-gray-200 bg-white/80 text-gray-500'}`}>
+                    <div className={`absolute top-3 right-3 z-10 flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-medium backdrop-blur-md ${isDark ? 'border-gray-700 bg-black/50 text-gray-400' : 'border-gray-200 bg-white/80 text-gray-500'}`}>
                       <span className="size-1.5 rounded-full bg-emerald-500/80" />
                       hover to preview
                     </div>
 
                     {/* Top Left Dark Mode Toggle */}
-                    <button onClick={(e) => togglePreviewMode(e, comp.id)} className={`absolute left-3 top-3 z-10 flex size-7 items-center justify-center rounded-full border backdrop-blur-md transition-colors ${isDark ? 'border-gray-700 bg-black/50 text-gray-400 hover:text-white' : 'border-gray-200 bg-white/80 text-gray-500 hover:text-black'}`}>
+                    <button onClick={(e) => togglePreviewMode(e, comp.id)} className={`absolute top-3 left-3 z-10 flex size-7 items-center justify-center rounded-full border backdrop-blur-md transition-colors ${isDark ? 'border-gray-700 bg-black/50 text-gray-400 hover:text-white' : 'border-gray-200 bg-white/80 text-gray-500 hover:text-black'}`}>
                        {isDark ? (
                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-3.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
                        ) : (
@@ -308,7 +470,7 @@ export default function ComponentsPage() {
                       </svg>
                     </div>
                     <div className="text-center">
-                      <p className="font-mono text-[12px] font-bold uppercase tracking-widest text-gray-500">Coming Soon</p>
+                      <p className="font-mono text-[12px] font-bold tracking-widest text-gray-500 uppercase">Coming Soon</p>
                       <p className="mt-1 font-mono text-[9px] text-gray-400">In Development</p>
                     </div>
                   </div>
@@ -317,7 +479,7 @@ export default function ComponentsPage() {
 
               {/* Info */}
               <div className="px-5 py-4">
-                <div className="flex items-center justify-between mb-2">
+                <div className="mb-2 flex items-center justify-between">
                   <h3 className="text-[16px] font-bold text-black">{comp.name}</h3>
                   <span className="font-sans text-[18px] font-bold text-[#f59e0b]">
                     {!loading ? `${getPrice('component').symbol}${getPrice('component').value}` : ""}
@@ -326,7 +488,7 @@ export default function ComponentsPage() {
                 
                 {/* Badges row */}
                 <div className="flex items-center gap-2 text-[11px]">
-                  <span className="font-mono text-gray-400 tracking-wider">ANIMATED</span>
+                  <span className="font-mono tracking-wider text-gray-400">ANIMATED</span>
                   <span className="text-gray-300">|</span>
                   <span className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-gray-500">React</span>
                   <span className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-gray-500">Tailwind</span>
@@ -339,7 +501,7 @@ export default function ComponentsPage() {
                   type="button"
                   disabled={isComingSoon}
                   onClick={() => {}}
-                  className={`flex flex-1 items-center justify-center gap-2 py-3.5 text-[11px] font-mono tracking-wider transition-colors ${isComingSoon ? 'text-gray-300 cursor-not-allowed' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'}`}
+                  className={`flex flex-1 items-center justify-center gap-2 py-3.5 font-mono text-[11px] tracking-wider transition-colors ${isComingSoon ? 'cursor-not-allowed text-gray-300' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'}`}
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-3.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
                   SAVE
@@ -349,7 +511,7 @@ export default function ComponentsPage() {
                   <button
                     type="button"
                     onClick={() => setViewSource(comp.id)}
-                    className="flex flex-1 items-center justify-center gap-2 py-3.5 text-[11px] font-mono tracking-wider text-emerald-500 transition-colors hover:bg-emerald-50 hover:text-emerald-600"
+                    className="flex flex-1 items-center justify-center gap-2 py-3.5 font-mono text-[11px] tracking-wider text-emerald-500 transition-colors hover:bg-emerald-50 hover:text-emerald-600"
                   >
                     GET CODE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-3.5"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                   </button>
@@ -358,7 +520,7 @@ export default function ComponentsPage() {
                     type="button"
                     disabled={isProcessing === comp.id || isComingSoon}
                     onClick={() => !isComingSoon && handleUnlock(comp)}
-                    className={`flex flex-1 items-center justify-center gap-2 py-3.5 text-[11px] font-mono tracking-wider transition-colors ${isComingSoon ? 'text-gray-300 cursor-not-allowed' : 'text-[#ff3333] hover:bg-red-50'}`}
+                    className={`flex flex-1 items-center justify-center gap-2 py-3.5 font-mono text-[11px] tracking-wider transition-colors ${isComingSoon ? 'cursor-not-allowed text-gray-300' : 'text-[#ff3333] hover:bg-red-50'}`}
                   >
                     {isProcessing === comp.id ? "PROCESSING..." : "BUY NOW"}
                     {!isProcessing && !isComingSoon && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-3.5"><path d="M5 12h14M12 5l7 7-7 7" /></svg>}
@@ -375,10 +537,10 @@ export default function ComponentsPage() {
       {!isLoading && (
         <div className="mt-12 mb-8 rounded-3xl border border-primary/20 bg-primary/[0.03] p-8 text-center sm:p-12">
           <h2 className="text-2xl font-bold sm:text-3xl">Unlock the Ultimate UI Toolkit</h2>
-          <p className="mt-3 text-foreground/60 max-w-lg mx-auto">
+          <p className="mx-auto mt-3 max-w-lg text-foreground/60">
             Get instant access to all 30 premium components, full source code, and commercial usage rights.
           </p>
-          <button onClick={() => router.push('/dashboard/pricing')} className="mt-8 rounded-full bg-primary px-8 py-3.5 font-bold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:scale-[1.02] active:scale-[0.98]">
+          <button onClick={() => router.push('/dashboard/pricing')} className="mt-8 rounded-full bg-primary px-8 py-3.5 font-bold text-primary-foreground shadow-sm transition-all hover:scale-[1.02] hover:bg-primary/90 active:scale-[0.98]">
             Unlock All Components for {!loading ? `${getPrice('bundle').symbol}${getPrice('bundle').value}` : "..."}
           </button>
         </div>
@@ -419,7 +581,7 @@ export default function ComponentsPage() {
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-3.5 text-[#58a6ff]">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
                     </svg>
-                    <span className="font-mono text-[11px] font-medium text-[#8b949e]">AnimatedPremiumButton.tsx</span>
+                    <span className="font-mono text-[11px] font-medium text-[#8b949e]">{COMPONENT_DETAILS[viewSource || '']?.filename || 'Button.tsx'}</span>
                   </div>
                 </div>
 
@@ -429,7 +591,7 @@ export default function ComponentsPage() {
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-3 text-[#58a6ff]">
                       <path strokeLinecap="round" strokeLinejoin="round" d="m21 7-9-4-9 4m18 0-9 4m9-4v10l-9 4m0-14L3 7m9 4v10M3 7v10l9 4" />
                     </svg>
-                    <span className="font-mono text-[9px] text-[#8b949e]">lucide-react · motion</span>
+                    <span className="font-mono text-[9px] text-[#8b949e]">{COMPONENT_DETAILS[viewSource || '']?.deps || 'react'}</span>
                   </div>
 
                   <button
@@ -449,12 +611,12 @@ export default function ComponentsPage() {
                 <div className="flex items-center gap-2 rounded-lg border border-[#30363d] bg-[#161b22] px-3 py-2">
                   <span className="font-mono text-[11px] text-[#3fb950]">$</span>
                   <code className="font-mono text-[11px] text-[#8b949e]">
-                    pnpm add lucide-react motion
+                    {COMPONENT_DETAILS[viewSource || '']?.install || 'npm i react'}
                   </code>
                   <button
                     type="button"
                     onClick={() => {
-                      void navigator.clipboard.writeText("pnpm add lucide-react motion")
+                      void navigator.clipboard.writeText("{COMPONENT_DETAILS[viewSource || '']?.install || 'npm i react'}")
                       toast.success("Install command copied!")
                     }}
                     className="ml-auto flex items-center gap-1 rounded border border-[#30363d] bg-[#21262d] px-2 py-0.5 font-mono text-[9px] text-[#8b949e] transition-colors hover:text-white"
@@ -470,7 +632,7 @@ export default function ComponentsPage() {
 
               {/* Syntax-highlighted code */}
               <div className="relative max-h-[55vh] overflow-y-auto">
-                <div className={activeComp?.unlocked ? "" : "blur-[8px] opacity-40 select-none pointer-events-none"}>
+                <div className={activeComp?.unlocked ? "" : "pointer-events-none opacity-40 blur-[8px] select-none"}>
                   <SyntaxHighlighter
                     language="tsx"
                     style={oneDark}
@@ -490,22 +652,22 @@ export default function ComponentsPage() {
                       userSelect: "none",
                     }}
                   >
-                    {PREMIUM_CODE}
+                    {COMPONENT_DETAILS[viewSource || '']?.code || '// Component code goes here...'}
                   </SyntaxHighlighter>
                 </div>
 
                 {!activeComp?.unlocked && (
-                  <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 bg-gradient-to-t from-[#0d1117]/90 via-transparent to-transparent">
-                     <div className="flex flex-col items-center text-center bg-[#161b22] border border-[#30363d] p-8 rounded-2xl shadow-2xl max-w-sm backdrop-blur-md">
-                       <div className="flex size-12 items-center justify-center rounded-full bg-primary/20 text-primary mb-4">
+                  <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-gradient-to-t from-[#0d1117]/90 via-transparent to-transparent p-6">
+                     <div className="flex max-w-sm flex-col items-center rounded-2xl border border-[#30363d] bg-[#161b22] p-8 text-center shadow-2xl backdrop-blur-md">
+                       <div className="mb-4 flex size-12 items-center justify-center rounded-full bg-primary/20 text-primary">
                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-6"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                        </div>
-                       <h3 className="text-lg font-bold text-white mb-2">Component Locked</h3>
-                       <p className="text-sm text-[#8b949e] mb-6">Unlock {activeComp?.name} to get the full source code and use it in your projects.</p>
-                       <button onClick={() => { setViewSource(null); handleUnlock(activeComp); }} className="w-full mb-3 flex justify-center items-center gap-2 rounded-xl bg-primary py-3 text-sm font-bold text-primary-foreground transition-all hover:opacity-90">
+                       <h3 className="mb-2 text-lg font-bold text-white">Component Locked</h3>
+                       <p className="mb-6 text-sm text-[#8b949e]">Unlock {activeComp?.name} to get the full source code and use it in your projects.</p>
+                       <button onClick={() => { setViewSource(null); handleUnlock(activeComp); }} className="mb-3 flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-bold text-primary-foreground transition-all hover:opacity-90">
                           Unlock Component ({!loading ? `${getPrice('component').symbol}${getPrice('component').value}` : "..."})
                        </button>
-                       <button onClick={() => router.push('/dashboard/pricing')} className="w-full rounded-xl bg-white/[0.04] border border-white/10 py-3 text-sm font-bold text-white transition-all hover:bg-white/[0.08]">
+                       <button onClick={() => router.push('/dashboard/pricing')} className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-3 text-sm font-bold text-white transition-all hover:bg-white/[0.08]">
                           Unlock All 30 for {!loading ? `${getPrice('bundle').symbol}${getPrice('bundle').value}` : "..."}
                        </button>
                      </div>
@@ -526,7 +688,7 @@ export default function ComponentsPage() {
                 <button
                   type="button"
                   onClick={() => void handleCopy()}
-                  className={`flex items-center gap-2 rounded-lg px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider transition-all duration-200 ${
+                  className={`flex items-center gap-2 rounded-lg px-4 py-2 font-mono text-[11px] font-semibold tracking-wider uppercase transition-all duration-200 ${
                     copied
                       ? "bg-emerald-500/20 text-emerald-400"
                       : "bg-[#238636] text-white hover:bg-[#2ea043]"

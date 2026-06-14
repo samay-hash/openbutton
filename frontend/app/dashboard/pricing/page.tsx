@@ -9,7 +9,7 @@ import { useState } from "react"
 import { motion } from "motion/react"
 import { ease } from "@/components/landing/constants"
 import { CheckCircle2 } from "lucide-react"
-import { useGeoPricing, ProductType } from "@/hooks/useGeoPricing"
+import { useGeoPricing, type ProductType } from "@/hooks/useGeoPricing"
 
 export default function PricingPage() {
   const [isProcessing, setIsProcessing] = useState(false)
@@ -137,7 +137,7 @@ export default function PricingPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <div className="text-center mb-12">
+      <div className="mb-12 text-center">
         <motion.h1 
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -150,13 +150,13 @@ export default function PricingPage() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease, delay: 0.1 }}
-          className="mt-4 text-foreground/60 max-w-xl mx-auto"
+          className="mx-auto mt-4 max-w-xl text-foreground/60"
         >
           No subscription fees. Pay once, use forever. Upgrade your workflow with our premium interactive components.
         </motion.p>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+      <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-3">
         {tiers.map((tier) => {
           const priceObj = getPrice(tier.type)
           return (
@@ -167,7 +167,7 @@ export default function PricingPage() {
               transition={{ duration: 0.5, ease, delay: tier.delay }}
               className={`relative flex flex-col rounded-3xl border p-8 shadow-sm ${
                 tier.popular 
-                  ? "border-primary bg-primary/[0.03] shadow-primary/10 shadow-lg" 
+                  ? "border-primary bg-primary/[0.03] shadow-lg shadow-primary/10" 
                   : "border-border/60 bg-background/50"
               }`}
             >
@@ -179,10 +179,10 @@ export default function PricingPage() {
               
               <div className="mb-6">
                 <h3 className="text-xl font-semibold">{tier.name}</h3>
-                <p className="mt-2 text-sm text-foreground/60 h-10">{tier.description}</p>
+                <p className="mt-2 h-10 text-sm text-foreground/60">{tier.description}</p>
               </div>
               
-              <div className="mb-6 flex items-baseline gap-1 min-h-[40px]">
+              <div className="mb-6 flex min-h-[40px] items-baseline gap-1">
                 {!loading && (
                   <span className="text-4xl font-bold tracking-tight">
                     {priceObj.symbol}{priceObj.value}
@@ -193,7 +193,7 @@ export default function PricingPage() {
               <ul className="mb-8 flex-1 space-y-3">
                 {tier.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-3 text-sm text-foreground/80">
-                    <CheckCircle2 className="size-4 shrink-0 text-primary mt-0.5" />
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -214,7 +214,7 @@ export default function PricingPage() {
               ) : (
                 <a
                   href={tier.href}
-                  className={`flex justify-center w-full rounded-xl border py-3 text-sm font-semibold transition-all ${
+                  className={`flex w-full justify-center rounded-xl border py-3 text-sm font-semibold transition-all ${
                     "border-border bg-background hover:bg-foreground/[0.03]"
                   }`}
                 >

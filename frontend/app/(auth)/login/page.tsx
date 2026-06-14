@@ -77,7 +77,7 @@ export default function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 autoComplete="email"
-                className="w-full rounded-xl border border-border/60 bg-muted/30 px-4 py-3 text-sm outline-none transition-all placeholder:text-muted-foreground/50 focus:border-primary/50 focus:bg-background focus:ring-4 focus:ring-primary/10"
+                className="w-full rounded-xl border border-border/60 bg-muted/30 px-4 py-3 text-sm transition-all outline-none placeholder:text-muted-foreground/50 focus:border-primary/50 focus:bg-background focus:ring-4 focus:ring-primary/10"
                 placeholder="name@example.com"
               />
             </div>
@@ -93,7 +93,7 @@ export default function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 autoComplete="current-password"
-                className="w-full rounded-xl border border-border/60 bg-muted/30 px-4 py-3 text-sm outline-none transition-all placeholder:text-muted-foreground/50 focus:border-primary/50 focus:bg-background focus:ring-4 focus:ring-primary/10"
+                className="w-full rounded-xl border border-border/60 bg-muted/30 px-4 py-3 text-sm transition-all outline-none placeholder:text-muted-foreground/50 focus:border-primary/50 focus:bg-background focus:ring-4 focus:ring-primary/10"
                 placeholder="••••••••"
               />
             </div>
@@ -129,7 +129,7 @@ export default function LoginPage() {
 
           <div className="mt-8 text-center text-sm text-muted-foreground">
             Don&apos;t have an account?{" "}
-            <Link href="/signup" className="font-semibold text-foreground hover:text-primary transition-colors">
+            <Link href="/signup" className="font-semibold text-foreground transition-colors hover:text-primary">
               Create one
             </Link>
           </div>

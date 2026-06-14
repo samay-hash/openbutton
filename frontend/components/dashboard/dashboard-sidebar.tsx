@@ -109,7 +109,7 @@ export function DashboardSidebar() {
             {active && (
               <motion.div
                 layoutId="sidebar-active"
-                className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-primary"
+                className="absolute top-1/2 left-0 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-primary"
                 transition={{ type: "spring", stiffness: 350, damping: 30 }}
               />
             )}
@@ -147,7 +147,7 @@ export function DashboardSidebar() {
       {/* Mobile hamburger */}
       <button
         onClick={() => setMobileOpen(!mobileOpen)}
-        className="fixed left-4 top-4 z-[60] flex size-10 items-center justify-center rounded-xl border border-border/40 bg-background/80 backdrop-blur-xl lg:hidden"
+        className="fixed top-4 left-4 z-[60] flex size-10 items-center justify-center rounded-xl border border-border/40 bg-background/80 backdrop-blur-xl lg:hidden"
         aria-label="Toggle sidebar"
       >
         <span className="flex flex-col gap-[5px]">
@@ -173,7 +173,7 @@ export function DashboardSidebar() {
               animate={{ x: 0 }}
               exit={{ x: -280 }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="fixed left-0 top-0 z-[56] h-screen w-[260px] border-r border-border/40 bg-background/95 backdrop-blur-xl lg:hidden"
+              className="fixed top-0 left-0 z-[56] h-screen w-[260px] border-r border-border/40 bg-background/95 backdrop-blur-xl lg:hidden"
             >
               <div className="flex h-14 items-center border-b border-border/40 px-5">
                 <BrandLogo href="/dashboard" />
