@@ -366,7 +366,7 @@ export default function ComponentsPage() {
   }
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(COMPONENT_DETAILS[viewSource || '']?.code || '')
+    await navigator.clipboard.writeText(COMPONENT_DETAILS[activeComp?.style || '']?.code || '')
     setCopied(true)
     toast.success("Code copied to clipboard!")
     setTimeout(() => setCopied(false), 2000)
@@ -581,7 +581,7 @@ export default function ComponentsPage() {
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-3.5 text-[#58a6ff]">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
                     </svg>
-                    <span className="font-mono text-[11px] font-medium text-[#8b949e]">{COMPONENT_DETAILS[viewSource || '']?.filename || 'Button.tsx'}</span>
+                    <span className="font-mono text-[11px] font-medium text-[#8b949e]">{COMPONENT_DETAILS[activeComp?.style || '']?.filename || 'Button.tsx'}</span>
                   </div>
                 </div>
 
@@ -591,7 +591,7 @@ export default function ComponentsPage() {
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-3 text-[#58a6ff]">
                       <path strokeLinecap="round" strokeLinejoin="round" d="m21 7-9-4-9 4m18 0-9 4m9-4v10l-9 4m0-14L3 7m9 4v10M3 7v10l9 4" />
                     </svg>
-                    <span className="font-mono text-[9px] text-[#8b949e]">{COMPONENT_DETAILS[viewSource || '']?.deps || 'react'}</span>
+                    <span className="font-mono text-[9px] text-[#8b949e]">{COMPONENT_DETAILS[activeComp?.style || '']?.deps || 'react'}</span>
                   </div>
 
                   <button
@@ -611,12 +611,12 @@ export default function ComponentsPage() {
                 <div className="flex items-center gap-2 rounded-lg border border-[#30363d] bg-[#161b22] px-3 py-2">
                   <span className="font-mono text-[11px] text-[#3fb950]">$</span>
                   <code className="font-mono text-[11px] text-[#8b949e]">
-                    {COMPONENT_DETAILS[viewSource || '']?.install || 'npm i react'}
+                    {COMPONENT_DETAILS[activeComp?.style || '']?.install || 'npm i react'}
                   </code>
                   <button
                     type="button"
                     onClick={() => {
-                      void navigator.clipboard.writeText("{COMPONENT_DETAILS[viewSource || '']?.install || 'npm i react'}")
+                      void navigator.clipboard.writeText(COMPONENT_DETAILS[activeComp?.style || '']?.install || 'npm i react')
                       toast.success("Install command copied!")
                     }}
                     className="ml-auto flex items-center gap-1 rounded border border-[#30363d] bg-[#21262d] px-2 py-0.5 font-mono text-[9px] text-[#8b949e] transition-colors hover:text-white"
@@ -652,7 +652,7 @@ export default function ComponentsPage() {
                       userSelect: "none",
                     }}
                   >
-                    {COMPONENT_DETAILS[viewSource || '']?.code || '// Component code goes here...'}
+                    {COMPONENT_DETAILS[activeComp?.style || '']?.code || '// Component code goes here...'}
                   </SyntaxHighlighter>
                 </div>
 
