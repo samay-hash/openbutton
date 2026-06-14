@@ -15,62 +15,7 @@ import { useGeoPricing } from "@/hooks/useGeoPricing"
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter"
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism"
 
-const PREMIUM_CODE = `"use client"
-
-import React from "react"
-import Link from "next/link"
-import { Calendar } from "lucide-react"
-
-interface AnimatedPremiumButtonProps {
-  href: string
-  text: string
-  icon?: React.ReactNode
-  onClick?: (e: React.MouseEvent) => void
-}
-
-export function AnimatedPremiumButton({
-  href,
-  text,
-  icon = <Calendar className="size-4" />,
-  onClick,
-}: AnimatedPremiumButtonProps) {
-  return (
-    <div className="group relative overflow-hidden rounded-[13px] bg-border/20 p-[1.5px] shadow-sm transition-all hover:shadow-md dark:bg-border/40">
-      {/* Animated Glow Wrapper */}
-      <div
-        className="absolute inset-0 z-0 opacity-80 transition-opacity duration-700 group-hover:opacity-100"
-        style={{
-          maskImage:
-            "radial-gradient(circle at 100% 0%, black 0%, transparent 45%), radial-gradient(circle at 0% 100%, black 0%, transparent 45%)",
-          WebkitMaskImage:
-            "radial-gradient(circle at 100% 0%, black 0%, transparent 45%), radial-gradient(circle at 0% 100%, black 0%, transparent 45%)",
-        }}
-      >
-        <div className="absolute inset-[-1000%] animate-[spin_6s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#3b82f6_40%,transparent_80%)] dark:bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#ffffff_40%,transparent_80%)]" />
-      </div>
-
-      {/* Inner Button Background */}
-      <div className="relative z-10 rounded-[11px] bg-background/95 backdrop-blur-sm transition-colors hover:bg-background/80">
-        <Link
-          href={href}
-          onClick={onClick}
-          className="flex h-12 items-center justify-center gap-2 rounded-[11px] px-8 text-[15px] font-medium text-foreground"
-        >
-          {/* Animated Icon Sliding Effect */}
-          <div className="relative flex h-4 w-4 items-center justify-center overflow-hidden">
-            <div className="absolute transition-transform duration-500 ease-out group-hover:-translate-y-[150%]">
-              {icon}
-            </div>
-            <div className="absolute translate-y-[150%] transition-transform duration-500 ease-out group-hover:translate-y-0">
-              {icon}
-            </div>
-          </div>
-          <span>{text}</span>
-        </Link>
-      </div>
-    </div>
-  )
-}`
+const PREMIUM_CODE = "\"use client\"\n\nimport React, { useState, useRef, useEffect } from 'react';\n\nexport default function DigitalHoverButton({ label = \"Digital Hover\" }: { label?: string }) {\n  const buttonRef = useRef<HTMLButtonElement>(null);\n  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });\n  const [isHovered, setIsHovered] = useState(false);\n  const [isPressed, setIsPressed] = useState(false);\n\n  useEffect(() => {\n    const handleMouseMove = (e: MouseEvent) => {\n      if (buttonRef.current && isHovered) {\n        const rect = buttonRef.current.getBoundingClientRect();\n        setMousePosition({\n          x: e.clientX - rect.left,\n          y: e.clientY - rect.top,\n        });\n      }\n    };\n\n    window.addEventListener('mousemove', handleMouseMove);\n    return () => window.removeEventListener('mousemove', handleMouseMove);\n  }, [isHovered]);\n\n  return (\n    <div className=\"relative group\">\n      {/* Outer ambient glow that expands on hover */}\n      <div \n        className={`absolute -inset-1 bg-gradient-to-r from-zinc-200/80 via-slate-200/80 to-gray-200/80 dark:from-zinc-500/30 dark:via-slate-500/30 dark:to-gray-500/30 rounded-2xl blur-xl transition-all duration-1000 ease-out ${\n          isHovered ? 'opacity-100 scale-105' : 'opacity-0 scale-90'\n        }`}\n      />\n      \n      <button\n        ref={buttonRef}\n        onMouseEnter={() => setIsHovered(true)}\n        onMouseLeave={() => {\n          setIsHovered(false);\n          setIsPressed(false);\n        }}\n        onMouseDown={() => setIsPressed(true)}\n        onMouseUp={() => setIsPressed(false)}\n        className={`relative flex items-center justify-center gap-2 px-6 py-3 rounded-xl overflow-hidden outline-none bg-white dark:bg-[#0a0a0f] border border-zinc-200 dark:border-white/5 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] ${\n          isPressed \n            ? 'scale-[0.98] shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)]' \n            : 'shadow-[0_2px_10px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,1)] dark:shadow-[0_4px_24px_-8px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.05)]'\n        }`}\n      >\n        {/* Dynamic spotlight that follows cursor */}\n        <div \n          className=\"absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none mix-blend-overlay dark:mix-blend-screen\"\n          style={{\n            background: isHovered \n              ? `radial-gradient(120px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(200,200,200,0.2), transparent 50%)` \n              : 'transparent',\n          }}\n        />\n\n        {/* Soft gradient background layer */}\n        <div \n          className={`absolute inset-0 bg-gradient-to-b from-black/[0.02] dark:from-white/[0.03] to-transparent pointer-events-none transition-opacity duration-500 ${\n            isHovered ? 'opacity-100' : 'opacity-50'\n          }`}\n        />\n\n        {/* Top edge highlight for 3D effect */}\n        <div className=\"absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white dark:via-white/20 to-transparent mix-blend-overlay\" />\n        {/* Bottom edge glow */}\n        <div className={`absolute inset-x-6 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-zinc-400/40 dark:via-zinc-500/40 to-transparent blur-sm transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`} />\n        <div className={`absolute inset-x-10 bottom-0 h-px bg-gradient-to-r from-transparent via-zinc-300/50 dark:via-zinc-400/50 to-transparent transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`} />\n\n        {/* Shine sweep effect */}\n        <div \n          className=\"absolute top-0 bottom-0 w-32 bg-gradient-to-r from-transparent via-black/5 dark:via-white/10 to-transparent skew-x-[25deg] transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none\"\n          style={{\n            transform: isHovered ? 'translateX(300%)' : 'translateX(-200%)'\n          }}\n        />\n\n        {/* Content Container */}\n        <div className=\"relative z-10 flex items-center justify-center\">\n          <span className={`text-sm font-semibold tracking-wide transition-all duration-500 ${\n            isHovered ? 'text-black dark:text-white drop-shadow-[0_0_12px_rgba(0,0,0,0.1)] dark:drop-shadow-[0_0_12px_rgba(255,255,255,0.4)]' : 'text-zinc-700 dark:text-zinc-400'\n          }`}>\n           {label}\n          </span>\n        </div>\n      </button>\n    </div>\n  );\n}\";
 
 const INITIAL_COMPONENTS: any[] = []
 
@@ -79,7 +24,7 @@ function ButtonPreview({ comp }: { comp: any }) {
     return <AnimatedPremiumButton href="#" text={comp.name} />
   }
   if (comp.style === 'digital-hover') {
-    return <div className="scale-[0.8] origin-center"><DigitalHoverButton label={comp.name} /></div>
+    return <DigitalHoverButton label={comp.name} />
   }
   if (comp.style === 'magnetic') {
     return <button className="px-6 py-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-white font-medium hover:bg-zinc-800 transition-colors shadow-xl shadow-black/50 hover:-translate-y-1">{comp.name}</button>

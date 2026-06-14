@@ -27,7 +27,7 @@ export default function DigitalHoverButton({ label = "Digital Hover" }: { label?
     <div className="relative group">
       {/* Outer ambient glow that expands on hover */}
       <div 
-        className={`absolute -inset-1 bg-gradient-to-r from-zinc-300/30 via-slate-300/30 to-gray-300/30 dark:from-zinc-500/30 dark:via-slate-500/30 dark:to-gray-500/30 rounded-[24px] blur-xl transition-all duration-1000 ease-out ${
+        className={`absolute -inset-1 bg-gradient-to-r from-zinc-200/80 via-slate-200/80 to-gray-200/80 dark:from-zinc-500/30 dark:via-slate-500/30 dark:to-gray-500/30 rounded-2xl blur-xl transition-all duration-1000 ease-out ${
           isHovered ? 'opacity-100 scale-105' : 'opacity-0 scale-90'
         }`}
       />
@@ -41,10 +41,10 @@ export default function DigitalHoverButton({ label = "Digital Hover" }: { label?
         }}
         onMouseDown={() => setIsPressed(true)}
         onMouseUp={() => setIsPressed(false)}
-        className={`relative flex items-center justify-center gap-4 px-8 py-4 rounded-[20px] overflow-hidden outline-none bg-white/60 dark:bg-[#0a0a0f] border border-black/5 dark:border-white/5 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+        className={`relative flex items-center justify-center gap-2 px-6 py-3 rounded-xl overflow-hidden outline-none bg-white dark:bg-[#0a0a0f] border border-zinc-200 dark:border-white/5 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] ${
           isPressed 
             ? 'scale-[0.98] shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)]' 
-            : 'shadow-[0_4px_24px_-8px_rgba(0,0,0,0.1),inset_0_1px_1px_rgba(255,255,255,1)] dark:shadow-[0_4px_24px_-8px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.05)]'
+            : 'shadow-[0_2px_10px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,1)] dark:shadow-[0_4px_24px_-8px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.05)]'
         }`}
       >
         {/* Dynamic spotlight that follows cursor */}
@@ -67,8 +67,8 @@ export default function DigitalHoverButton({ label = "Digital Hover" }: { label?
         {/* Top edge highlight for 3D effect */}
         <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white dark:via-white/20 to-transparent mix-blend-overlay" />
         {/* Bottom edge glow */}
-        <div className={`absolute inset-x-8 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-zinc-400/40 dark:via-zinc-500/40 to-transparent blur-sm transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`} />
-        <div className={`absolute inset-x-12 bottom-0 h-px bg-gradient-to-r from-transparent via-zinc-300/30 dark:via-zinc-400/50 to-transparent transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`} />
+        <div className={`absolute inset-x-6 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-zinc-400/40 dark:via-zinc-500/40 to-transparent blur-sm transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`} />
+        <div className={`absolute inset-x-10 bottom-0 h-px bg-gradient-to-r from-transparent via-zinc-300/50 dark:via-zinc-400/50 to-transparent transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`} />
 
         {/* Shine sweep effect */}
         <div 
@@ -80,8 +80,8 @@ export default function DigitalHoverButton({ label = "Digital Hover" }: { label?
 
         {/* Content Container */}
         <div className="relative z-10 flex items-center justify-center">
-          <span className={`text-[16px] font-medium tracking-wider transition-all duration-500 ${
-            isHovered ? 'text-zinc-900 dark:text-white drop-shadow-[0_0_12px_rgba(0,0,0,0.1)] dark:drop-shadow-[0_0_12px_rgba(255,255,255,0.4)]' : 'text-zinc-600 dark:text-zinc-400'
+          <span className={`text-sm font-semibold tracking-wide transition-all duration-500 ${
+            isHovered ? 'text-black dark:text-white drop-shadow-[0_0_12px_rgba(0,0,0,0.1)] dark:drop-shadow-[0_0_12px_rgba(255,255,255,0.4)]' : 'text-zinc-700 dark:text-zinc-400'
           }`}>
            {label}
           </span>
