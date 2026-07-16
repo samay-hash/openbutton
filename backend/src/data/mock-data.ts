@@ -1,4 +1,7 @@
 export const components = [
+  // Background Effects
+  { id: 'bg-1', name: 'Wave Grid', category: 'Background Effects', price: 35, tags: ['React', 'Three.js'], style: 'wave-grid', isPremium: true },
+
   // Motion Effects
   { id: 'mot-1', name: 'ASCII Glitch Ripple', category: 'Motion Effects', price: 35, tags: ['React', 'Animation'], style: 'ascii-glitch', isPremium: true },
   
