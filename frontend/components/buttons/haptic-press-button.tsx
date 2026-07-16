@@ -22,10 +22,10 @@ export default function HapticPressButton({
 
   const variantStyles = {
     default: {
-      bg: "from-zinc-100 via-zinc-50 to-white dark:from-zinc-800 dark:via-zinc-850 dark:to-zinc-900",
+      bg: "from-zinc-100 via-zinc-50 to-white dark:from-zinc-800 dark:via-zinc-800/90 dark:to-zinc-900",
       shadow: "shadow-[0_6px_0_0_#a1a1aa,0_6px_16px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_6px_0_0_#27272a,0_6px_16px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.06)]",
       pressedShadow: "shadow-[0_2px_0_0_#a1a1aa,0_2px_8px_rgba(0,0,0,0.08),inset_0_1px_4px_rgba(0,0,0,0.05)] dark:shadow-[0_2px_0_0_#27272a,0_2px_8px_rgba(0,0,0,0.3),inset_0_2px_6px_rgba(0,0,0,0.2)]",
-      text: "text-zinc-700 dark:text-zinc-200",
+      text: "text-zinc-700 dark:text-zinc-100",
       ring: "ring-zinc-300/50 dark:ring-zinc-600/30",
       rippleColor: "bg-zinc-400/20 dark:bg-white/10",
       glow: "",
