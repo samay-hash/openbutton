@@ -821,7 +821,9 @@ export default function ComponentsPage() {
     setTimeout(() => setCopied(false), 2000)
   }
 
-  const filtered = componentsList.filter((c) => activeCategory === "All" || c.category === activeCategory)
+  const filtered = componentsList.filter(
+    (c) => c.category !== 'Background Effects' && (activeCategory === "All" || c.category === activeCategory)
+  )
   const activeComp = componentsList.find(c => c.id === viewSource)
 
   const togglePreviewMode = (e: React.MouseEvent, id: string) => {

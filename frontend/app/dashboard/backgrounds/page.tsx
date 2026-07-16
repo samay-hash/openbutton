@@ -567,7 +567,7 @@ export default function BackgroundsPage() {
         const data = (await res.json()) as any
         
         // Find bg-1
-        const bg1 = data.find((c: any) => c.id === 'bg-1')
+        const bg1 = data.data?.find((c: any) => c.id === 'bg-1')
         if (bg1) setComponentData(bg1)
       } catch (err) {
         console.error("Error fetching components:", err)
