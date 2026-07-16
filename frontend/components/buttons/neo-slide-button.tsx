@@ -11,7 +11,7 @@ interface NeoSlideButtonProps {
 
 export default function NeoSlideButton({
   onSlideComplete,
-  label = "Slide to confirm",
+  label = "Confirm",
   className,
 }: NeoSlideButtonProps) {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -80,9 +80,9 @@ export default function NeoSlideButton({
       {/* Label text */}
       <span
         className={cn(
-          "absolute inset-0 flex items-center justify-center text-[13px] font-medium tracking-wide transition-opacity duration-300",
-          "text-zinc-500 dark:text-zinc-500",
-          offsetX > 20 ? "opacity-0" : "opacity-60"
+          "absolute inset-0 flex items-center justify-end pr-6 text-[13px] font-medium tracking-wide transition-opacity duration-300",
+          "text-zinc-400 dark:text-zinc-500",
+          offsetX > 20 ? "opacity-0" : "opacity-100"
         )}
       >
         {completed ? "✓ Done" : label}
