@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation"
 import Link from "next/link"
-import { ThemeToggle } from "@/components/theme-toggle"
+
 import { useEffect, useState } from "react"
 
 const SECTION_TITLES: Record<string, string> = {
@@ -61,8 +61,7 @@ export function DashboardHeader() {
       </div>
 
       <div className="flex items-center gap-2.5">
-        <ThemeToggle />
-        <span className="hidden h-4 w-px bg-border/60 sm:block" />
+
 
         {/* User menu */}
         <div className="relative">
