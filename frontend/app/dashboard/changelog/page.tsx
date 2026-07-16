@@ -12,7 +12,7 @@ const changelog = [
       "Added 'Backgrounds' as a dedicated section for full-page background effect components.",
       "Introduced 'Wave Grid': An interactive 3D grid of cubes rippling with cursor-driven waves.",
       "Introduced 'Liquid Metal': A premium button featuring a liquid metal shader background.",
-      "Introduced 'Aesthetic Gloss': A top 0.1% professional glossy button, available completely for free.",
+      "Introduced 'Glass Toggle': A glassmorphic toggle button with frosted glass effect, available completely for free.",
       "Integrated Razorpay directly into standalone component pages for faster checkouts.",
     ]
   },
