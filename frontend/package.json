@@ -40,6 +40,7 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@opennextjs/cloudflare": "^1.19.11",
+    "@paper-design/shaders-react": "^0.0.77",
     "@remixicon/react": "^4.9.0",
     "@sentry/browser": "^9.47.1",
     "@smithy/fetch-http-handler": "^5.4.3",
