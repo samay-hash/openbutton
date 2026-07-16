@@ -720,7 +720,7 @@ function ButtonPreview({ comp }: { comp: any }) {
   }
   if (comp.style === 'aesthetic-gloss') {
     return (
-      <div className="flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#4a5568] via-[#5a6577] to-[#3d4f5f] p-8" style={{ minHeight: 140 }}>
+      <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#4a5568] via-[#5a6577] to-[#3d4f5f]">
         <AestheticGlossButton />
       </div>
     )
