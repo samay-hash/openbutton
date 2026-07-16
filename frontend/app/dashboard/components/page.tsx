@@ -10,6 +10,7 @@ import { motion, AnimatePresence } from "motion/react"
 import { useRouter } from "next/navigation"
 import { AnimatedPremiumButton } from "@/components/landing/animated-premium-button"
 import DigitalHoverButton from "@/components/buttons/digital-hover-button"
+import AestheticGlossButton from "@/components/buttons/aesthetic-gloss-button"
 import LiquidMetalButton from "@/components/buttons/liquid-metal-button"
 import AsciiGlitchRipple from "@/components/motion/ascii-glitch-ripple"
 import { toast } from "sonner"
@@ -274,6 +275,64 @@ const COMPONENT_DETAILS: Record<string, { code: string, filename: string, deps: 
       "}",
       "",
       "export default AsciiGlitchRipple;",
+      ""
+    ].join('\n')
+  },
+  'aesthetic-gloss': {
+    filename: 'AestheticGlossButton.tsx',
+    deps: 'react · clsx · tailwind-merge',
+    install: 'npm i clsx tailwind-merge',
+    code: [
+      "\"use client\"",
+      "",
+      "import React, { useRef, useState } from \"react\"",
+      "import { cn } from \"@/lib/utils\"",
+      "",
+      "export default function AestheticGlossButton({",
+      "  children,",
+      "  className,",
+      "  ...props",
+      "}: React.ButtonHTMLAttributes<HTMLButtonElement>) {",
+      "  const ref = useRef<HTMLButtonElement>(null)",
+      "  const [position, setPosition] = useState({ x: 0, y: 0 })",
+      "  const [opacity, setOpacity] = useState(0)",
+      "",
+      "  const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {",
+      "    if (!ref.current) return",
+      "    const rect = ref.current.getBoundingClientRect()",
+      "    setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top })",
+      "  }",
+      "",
+      "  const handleMouseEnter = () => setOpacity(1)",
+      "  const handleMouseLeave = () => setOpacity(0)",
+      "",
+      "  return (",
+      "    <button",
+      "      ref={ref}",
+      "      onMouseMove={handleMouseMove}",
+      "      onMouseEnter={handleMouseEnter}",
+      "      onMouseLeave={handleMouseLeave}",
+      "      className={cn(",
+      "        \"relative inline-flex h-11 items-center justify-center overflow-hidden rounded-full bg-white px-8 py-2 font-medium text-zinc-900 transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(0,0,0,0.05)] active:scale-[0.98] dark:bg-zinc-950 dark:text-zinc-100 dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.05)]\",",
+      "        \"border border-zinc-200 dark:border-white/5\",",
+      "        \"shadow-[inset_0_-2px_10px_rgba(0,0,0,0.05),0_1px_2px_rgba(0,0,0,0.1)]\",",
+      "        \"dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),inset_0_-1px_1px_rgba(255,255,255,0.05),0_4px_10px_rgba(0,0,0,0.2)]\",",
+      "        className",
+      "      )}",
+      "      {...props}",
+      "    >",
+      "      <div",
+      "        className=\"pointer-events-none absolute -inset-px transition-opacity duration-300 dark:mix-blend-overlay\"",
+      "        style={{",
+      "          opacity,",
+      "          background: `radial-gradient(80px circle at ${position.x}px ${position.y}px, rgba(255,255,255,0.2), transparent 100%)`,",
+      "        }}",
+      "      />",
+      "      ",
+      "      <span className=\"relative z-10 flex items-center gap-2\">{children}</span>",
+      "    </button>",
+      "  )",
+      "}",
       ""
     ].join('\n')
   },
@@ -628,6 +687,9 @@ function ButtonPreview({ comp }: { comp: any }) {
   if (comp.style === 'ascii-glitch') {
     return <AsciiGlitchRipple className="text-xl font-bold font-mono tracking-widest text-black dark:text-white px-8 py-4 bg-white/5 border border-white/10 rounded-xl">HOVER ME</AsciiGlitchRipple>
   }
+  if (comp.style === 'aesthetic-gloss') {
+    return <AestheticGlossButton>Action</AestheticGlossButton>
+  }
   if (comp.style === 'liquid-metal') {
     return <LiquidMetalButton>Request Access</LiquidMetalButton>
   }
@@ -945,8 +1007,8 @@ export default function ComponentsPage() {
               <div className="px-5 py-4">
                 <div className="mb-2 flex items-center justify-between">
                   <h3 className="text-[16px] font-bold text-black">{comp.name}</h3>
-                  <span className="font-sans text-[18px] font-bold text-[#f59e0b]">
-                    {!loading ? `${getPrice('component').symbol}${getPrice('component').value}` : ""}
+                  <span className="font-mono text-[15px] font-bold tracking-tight text-[#ffaa00]">
+                    {!comp.isPremium ? "FREE" : !loading ? `${getPrice('component').symbol}${getPrice('component').value}` : ""}
                   </span>
                 </div>
                 
