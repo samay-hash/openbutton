@@ -593,7 +593,7 @@ export default function BackgroundsPage() {
       setIsProcessing(true)
       const token = localStorage.getItem("token")
       
-      const orderRes = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/payments/create-order`, {
+      const orderRes = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/payments/component`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
@@ -611,11 +611,11 @@ export default function BackgroundsPage() {
 
       const options = {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
-        amount: orderData.order.amount,
-        currency: orderData.order.currency,
-        name: "OpnBtn",
-        description: `Purchase ${componentData.name}`,
-        order_id: orderData.order.id,
+        amount: orderData.amount,
+        currency: orderData.currency,
+        name: "OpenButton",
+        description: `Unlock ${orderData.component.name}`,
+        order_id: orderData.orderId,
         handler: async function (response: any) {
           const verifyRes = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/payments/verify`, {
             method: "POST",
@@ -663,6 +663,7 @@ export default function BackgroundsPage() {
       rzp.open()
       
     } catch (err) {
+      console.error("handleBuy error:", err)
       toast.error("Something went wrong.")
       setIsProcessing(false)
     }
