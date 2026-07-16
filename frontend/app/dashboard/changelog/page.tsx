@@ -4,6 +4,19 @@ import { motion } from "motion/react"
 
 const changelog = [
   {
+    version: "v1.2.0",
+    date: "July 16, 2026",
+    title: "New Premium Components & Sections",
+    description: "Major expansion of our UI library with complex motion backgrounds and top-tier aesthetic buttons.",
+    changes: [
+      "Added 'Backgrounds' as a dedicated section for full-page background effect components.",
+      "Introduced 'Wave Grid': An interactive 3D grid of cubes rippling with cursor-driven waves.",
+      "Introduced 'Liquid Metal': A premium button featuring a liquid metal shader background.",
+      "Introduced 'Aesthetic Gloss': A top 0.1% professional glossy button, available completely for free.",
+      "Integrated Razorpay directly into standalone component pages for faster checkouts.",
+    ]
+  },
+  {
     version: "v1.1.0",
     date: "June 13, 2026",
     title: "Dark Mode Previews & Clean Overlays",
