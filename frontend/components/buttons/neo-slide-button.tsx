@@ -11,7 +11,7 @@ interface NeoSlideButtonProps {
 
 export default function NeoSlideButton({
   onSlideComplete,
-  label = "Confirm",
+  label = "Slide to confirm",
   className,
 }: NeoSlideButtonProps) {
   const containerRef = useRef<HTMLDivElement>(null)
