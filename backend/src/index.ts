@@ -20,7 +20,11 @@ const port = process.env.PORT || 4000;
 // Security Middlewares
 app.use(helmet());
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+  origin: [
+    'http://localhost:3000', 
+    'https://openbutton.vercel.app', 
+    process.env.FRONTEND_URL || ''
+  ].filter(Boolean),
   credentials: true,
 }));
 app.use(express.json());
