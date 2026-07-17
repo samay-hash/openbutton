@@ -1,7 +1,7 @@
 <div align="center">
   <br />
   <a href="https://github.com/samay-hash/openbutton">
-    <img src="./public/header.svg" alt="Open Button" width="100%" />
+    <img src="./git.png" alt="Open Button" width="100%" />
   </a>
   <br />
   <br />
