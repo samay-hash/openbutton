@@ -178,7 +178,14 @@ router.post('/verify', async (req: Request, res: Response) => {
     if (isAuthentic) {
       // Find the purchase and mark it as COMPLETED
       const purchase = await Purchase.findOne({ razorpayOrderId: razorpay_order_id });
+      const user = (req as any).user;
+
       if (purchase) {
+        // SECURITY CHECK: Ensure the order belongs to the user trying to verify it
+        if (purchase.userId.toString() !== user._id.toString()) {
+          return res.status(403).json({ success: false, error: 'Unauthorized to verify this order' });
+        }
+        
         purchase.status = 'COMPLETED';
         purchase.razorpayPaymentId = razorpay_payment_id;
         await purchase.save();

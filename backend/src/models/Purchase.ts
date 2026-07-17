@@ -36,6 +36,10 @@ const purchaseSchema = new mongoose.Schema(
   }
 );
 
+// Add indexes for frequently queried fields to improve performance
+purchaseSchema.index({ userId: 1, status: 1 });
+purchaseSchema.index({ razorpayOrderId: 1 });
+
 const Purchase = mongoose.model('Purchase', purchaseSchema);
 
 export default Purchase;

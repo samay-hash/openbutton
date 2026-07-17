@@ -52,12 +52,17 @@ export const ShimmerImage = React.forwardRef<
   )
 
   return (
-    
+    // We intentionally use a native img tag here because ShimmerImage acts as a wrapper 
+    // for various unknown remote sources that aren't configured in next.config.js remotePatterns.
+    // We apply native performance optimizations instead.
+    /* eslint-disable @next/next/no-img-element */
     <img
       {...imgProps}
       ref={setRef}
       src={src}
-      alt={imgProps.alt}
+      alt={imgProps.alt || "Image"}
+      loading={imgProps.loading || "lazy"}
+      decoding="async"
       onLoad={handleLoad}
       data-loaded={loaded ? "true" : "false"}
       className={cn(shimmer && !loaded && "animate-pulse bg-muted", className)}
